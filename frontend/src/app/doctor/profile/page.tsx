@@ -21,7 +21,7 @@ const TABS = [
 ];
 
 export default function ProfileSettingsPage() {
-  const { user, fetchUser, logout } = useAuthStore();
+  const { user, checkAuth, logout } = useAuthStore();
   const { 
     documents, leaves, sessions, activityLogs, notificationPreferences,
     fetchDocuments, uploadDocument, deleteDocument,
@@ -107,7 +107,7 @@ export default function ProfileSettingsPage() {
     try {
       setIsSaving(true);
       await updatePersonalProfile(personalForm);
-      await fetchUser();
+      await checkAuth();
       toast.success("Personal information updated");
     } catch (err: any) {
       toast.error(err.message || "Failed to update profile");
@@ -122,7 +122,7 @@ export default function ProfileSettingsPage() {
     try {
       setIsSaving(true);
       await updateProfessionalProfile(user.doctor.id, profForm);
-      await fetchUser();
+      await checkAuth();
       toast.success("Professional details updated");
     } catch (err: any) {
       toast.error(err.message || "Failed to update professional details");
@@ -157,7 +157,7 @@ export default function ProfileSettingsPage() {
     try {
       setIsSaving(true);
       await updateAvailability(isAvailable, emergencyAvailable);
-      await fetchUser();
+      await checkAuth();
       toast.success("Availability updated");
     } catch (err: any) {
       toast.error(err.message || "Failed to update availability");
@@ -275,7 +275,7 @@ export default function ProfileSettingsPage() {
                       try {
                         setIsSaving(true);
                         await api.post('/auth/avatar', formData);
-                        await fetchUser();
+                        await checkAuth();
                         setPersonalForm({...personalForm, avatarUrl: URL.createObjectURL(file)});
                         toast.success("Avatar updated");
                       } catch (err: any) {

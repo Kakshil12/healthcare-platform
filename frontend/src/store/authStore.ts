@@ -10,6 +10,10 @@ export interface User {
   roles: string[];
   avatar?: string;
   phone?: string;
+  gender?: string;
+  date_of_birth?: string;
+  address_line1?: string;
+  city?: string;
   firstLoginCompleted?: boolean;
   patient?: any;
   doctor?: any;

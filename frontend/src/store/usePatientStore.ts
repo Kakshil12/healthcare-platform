@@ -15,6 +15,8 @@ interface Patient {
   address_line1: string;
   city: string;
   last_visit: string;
+  allergies?: string | null;
+  medical_history?: string | null;
 }
 
 interface AppointmentHistory {

@@ -20,6 +20,9 @@ export interface Appointment {
   doctor_first_name: string;
   doctor_last_name: string;
   doctor_avatar: string | null;
+  patient_first_name?: string;
+  patient_last_name?: string;
+  patient_avatar?: string | null;
   hospital_name: string;
 }
 

@@ -214,9 +214,9 @@ export default function DiscoverPage() {
       // Update local state instantly
       const updatedRating = res.data.rating;
       const updatedTotalReviews = res.data.totalReviews;
-      setDetailHospital(prev => prev ? { ...prev, rating: updatedRating, total_reviews: updatedTotalReviews } : prev);
-      setHospitals(prev => prev.map(h => h.id === detailHospital.id ? { ...h, rating: updatedRating, total_reviews: updatedTotalReviews } : h));
-      setNearbyHospitals(prev => prev.map(h => h.id === detailHospital.id ? { ...h, rating: updatedRating, total_reviews: updatedTotalReviews } : h));
+      setDetailHospital((prev: any) => prev ? { ...prev, rating: updatedRating, total_reviews: updatedTotalReviews } : prev);
+      setHospitals((prev: any) => prev.map((h: any) => h.id === detailHospital.id ? { ...h, rating: updatedRating, total_reviews: updatedTotalReviews } : h));
+      setNearbyHospitals((prev: any) => prev.map((h: any) => h.id === detailHospital.id ? { ...h, rating: updatedRating, total_reviews: updatedTotalReviews } : h));
     } catch (error: any) {
       toast.error(error.message || "Failed to submit review");
     } finally {

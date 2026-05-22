@@ -1,0 +1,57 @@
+<testsuites id="" name="" tests="3" failures="1" skipped="0" errors="0" time="23.561207000000003">
+<testsuite name="auth.spec.ts" timestamp="2026-05-22T21:25:51.338Z" hostname="chromium" tests="2" failures="1" skipped="0" time="24.06" errors="0">
+<testcase name="Authentication › Login page loads correctly" classname="auth.spec.ts" time="1.717">
+</testcase>
+<testcase name="Authentication › Invalid credentials show error toast" classname="auth.spec.ts" time="22.343">
+<system-out>
+<![CDATA[
+[[ATTACHMENT|test-results\auth-Authentication-Invalid-credentials-show-error-toast-chromium\test-failed-1.png]]
+
+[[ATTACHMENT|test-results\auth-Authentication-Invalid-credentials-show-error-toast-chromium\video.webm]]
+
+[[ATTACHMENT|test-results\auth-Authentication-Invalid-credentials-show-error-toast-chromium\error-context.md]]
+]]>
+</system-out>
+<failure message="expect(locator).toBeVisible() failed" type="expect.toBeVisible">
+<![CDATA[  [chromium] › auth.spec.ts:11:7 › Authentication › Invalid credentials show error toast ───────────
+
+    Error: expect(locator).toBeVisible() failed
+
+    Locator: locator('text="Failed to login"').first()
+    Expected: visible
+    Timeout: 10000ms
+    Error: element(s) not found
+
+    Call log:
+      - Expect "toBeVisible" with timeout 10000ms
+      - waiting for locator('text="Failed to login"').first()
+
+
+      17 |     // Wait for the error toast to appear (assuming sonner or similar is used)
+      18 |     await expect(page.locator('text="Invalid email or password"').first()).toBeVisible({ timeout: 10000 }).catch(async () => {
+    > 19 |         await expect(page.locator('text="Failed to login"').first()).toBeVisible({ timeout: 10000 });
+         |                                                                      ^
+      20 |     });
+      21 |   });
+      22 | });
+        at D:\HealthCare System\frontend\tests\e2e\auth.spec.ts:19:70
+        at D:\HealthCare System\frontend\tests\e2e\auth.spec.ts:18:5
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    ..\..\test-results\auth-Authentication-Invalid-credentials-show-error-toast-chromium\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    attachment #2: video (video/webm) ──────────────────────────────────────────────────────────────
+    ..\..\test-results\auth-Authentication-Invalid-credentials-show-error-toast-chromium\video.webm
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: ..\..\test-results\auth-Authentication-Invalid-credentials-show-error-toast-chromium\error-context.md
+]]>
+</failure>
+</testcase>
+</testsuite>
+<testsuite name="e2e-flow.spec.ts" timestamp="2026-05-22T21:25:51.338Z" hostname="chromium" tests="1" failures="0" skipped="0" time="4.134" errors="0">
+<testcase name="E2E Full Flow › Register, View Dashboard, and Find Care" classname="e2e-flow.spec.ts" time="4.134">
+</testcase>
+</testsuite>
+</testsuites>
